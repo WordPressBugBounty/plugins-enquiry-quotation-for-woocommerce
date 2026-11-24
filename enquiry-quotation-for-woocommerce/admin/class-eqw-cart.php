@@ -21,7 +21,7 @@ class Class_Pi_Eqw_Cart{
 
         add_action('init', array($this,'init'));
         
-        $this->active_tab = (isset($_GET['tab'])) ? sanitize_text_field($_GET['tab']) : 'default';
+        $this->active_tab = (isset($_GET['tab'])) ? sanitize_text_field(wp_unslash($_GET['tab'])) : 'default';
 
         if($this->this_tab == $this->active_tab){
             add_action($this->plugin_name.'_tab_content', array($this,'tab_content'));
@@ -70,7 +70,7 @@ class Class_Pi_Eqw_Cart{
     function register_settings(){   
 
         foreach($this->settings as $setting){
-            register_setting( $this->setting_key, $setting['field']);
+            pisol_class_form_eqw::register_setting( $this->setting_key, $setting);
         }
     
     }
@@ -78,7 +78,7 @@ class Class_Pi_Eqw_Cart{
     function tab(){
         $this->tab_name = __('Enquiry Mini-Cart','pisol-enquiry-quotation-woocommerce');
         ?>
-        <a class="hide-pro px-3 text-light d-flex align-items-center  border-left border-right  <?php echo ($this->active_tab == $this->this_tab ? 'bg-primary' : 'bg-secondary'); ?>" href="<?php echo esc_url( admin_url( 'admin.php?page='.sanitize_text_field($_GET['page']).'&tab='.$this->this_tab ) ); ?>">
+        <a class="hide-pro px-3 text-light d-flex align-items-center  border-left border-right  <?php echo ($this->active_tab == $this->this_tab ? 'bg-primary' : 'bg-secondary'); ?>" href="<?php echo esc_url( admin_url( 'admin.php?page='.sanitize_text_field(wp_unslash($_GET['page'] ?? '')).'&tab='.$this->this_tab ) ); ?>">
             <span class="dashicons dashicons-cart"></span> <?php echo esc_html( $this->tab_name); ?>
         </a>
         <?php

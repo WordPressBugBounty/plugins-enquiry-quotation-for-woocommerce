@@ -137,8 +137,8 @@ class pisol_enq_product_enquiry_review{
                 wp_die( esc_html__( 'You do not have permission to do this.' ), '', array( 'response' => 403 ) );
             }
 
-            $nonce = isset($_GET['_wpnonce']) ? $_GET['_wpnonce'] : '' ;
-            $preference = isset($_GET['preference']) ? $_GET['preference'] : 'later';
+            $nonce = isset($_GET['_wpnonce']) ? sanitize_text_field(wp_unslash($_GET['_wpnonce'])) : '' ;
+            $preference = isset($_GET['preference']) ? sanitize_text_field(wp_unslash($_GET['preference'])) : 'later';
 
             if(!isset($_GET['_wpnonce']) || !wp_verify_nonce($nonce,"pi_save_review_preference_{$this->slug}")){
                 wp_die(esc_html('Link has expired'), '', array('response' => 403));
@@ -172,7 +172,12 @@ class pisol_enq_product_enquiry_review{
                     break;
             }
             update_option($this->saved_value, $values);
-            wp_redirect($redirect);
+            add_filter('allowed_redirect_hosts', function($hosts) {
+                $hosts[] = 'wordpress.org';
+                return $hosts;
+            });
+            wp_safe_redirect($redirect);
+            exit();
     }
 
     function getInstallationDate(){

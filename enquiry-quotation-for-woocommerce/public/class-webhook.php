@@ -48,7 +48,7 @@ class pisol_eqw_webhook{
             ));
 
             if (is_wp_error($response)) {
-                error_log('ENQ Webhook dispatch error: ' . $response->get_error_message());
+                //error_log('ENQ Webhook dispatch error: ' . $response->get_error_message());
             }
             
         }

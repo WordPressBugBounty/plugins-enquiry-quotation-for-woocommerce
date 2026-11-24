@@ -34,7 +34,7 @@ class Pi_Eqw_Enquiry{
             ),
             'public' => false,
             'exclude_from_search' => true,
-            'publicaly_queryable' => false,
+            'publicly_queryable' => false,
             'show_ui'=>true,
             'rewrite'=>false,
             'show_in_nav_menus' => false,

@@ -79,7 +79,7 @@ class class_pisol_form{
 
         if($item['type'] == 'captcha' && PISOL_ENQ_CaptchaGenerator::captcha_enabled()){
             if(isset($_POST['captcha_field']) && !empty($_POST['captcha_field'])){
-                if( !PISOL_ENQ_CaptchaGenerator::validateCaptcha($_POST['captcha_field']) ){
+                if( !PISOL_ENQ_CaptchaGenerator::validateCaptcha(sanitize_text_field(wp_unslash($_POST['captcha_field']))) ){
                     $this->errors['captcha-error'] = array(
                         'error'=> __('Captcha code does not match','pisol-enquiry-quotation-woocommerce')
                     );

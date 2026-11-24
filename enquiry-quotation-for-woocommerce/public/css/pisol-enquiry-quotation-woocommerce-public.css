@@ -484,11 +484,11 @@ label.error{
 }
 
 .enquiry-cart-content-table-1 a.remove.pi-remove-product {
-    display: inline-flex;
+    display: inline-flex !important;
     align-items: center;
     justify-content: center;
-    width: 36px;
-    height: 36px;
+    width: 20px;
+    height: 20px;
     background: transparent !important;
     color: #e74c3c;
     border: none;

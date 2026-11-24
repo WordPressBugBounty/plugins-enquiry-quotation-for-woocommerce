@@ -104,7 +104,7 @@ class class_eqw_advance{
                 $enquiry_cart = get_option('pi_eqw_enquiry_cart',"");
                 if($enquiry_cart != ""){
                     $url = get_permalink($enquiry_cart);
-                    wp_redirect( $url, '301' );
+                    wp_safe_redirect( $url, '301' );
                     exit;
                 }
 

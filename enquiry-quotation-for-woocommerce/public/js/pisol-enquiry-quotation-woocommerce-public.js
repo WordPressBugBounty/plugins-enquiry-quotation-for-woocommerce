@@ -168,7 +168,7 @@
 			},
 
 			dataLoaded: function (response) {
-				var decoded = JSON.parse(response);
+				var decoded = (typeof response === 'string') ? JSON.parse(response) : response;
 				$("#pi-enquiry-list-row").html(decoded.cart);
 				window.pisol_products = decoded.pisol_products;
 				add_to_enquiry.hideLoading();

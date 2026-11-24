@@ -20,32 +20,32 @@ class class_eqw_save_enquiry{
     }
 
     function getOrderTitle(){
-        $this->title = isset($_POST['pi_name']) ? sanitize_text_field($_POST['pi_name']) : __('Order', 'pisol-enquiry-quotation-woocommerce');
+        $this->title = isset($_POST['pi_name']) ? sanitize_text_field(wp_unslash($_POST['pi_name'])) : __('Order', 'pisol-enquiry-quotation-woocommerce');
         return $this->title;
     }
 
     function getName(){
-        $this->name = isset($_POST['pi_name']) ? sanitize_text_field($_POST['pi_name']) : "";
+        $this->name = isset($_POST['pi_name']) ? sanitize_text_field(wp_unslash($_POST['pi_name'])) : "";
         return $this->name;
     }
 
     function getEmail(){
-        $this->email = isset($_POST['pi_email']) ? sanitize_email($_POST['pi_email']) : "";
+        $this->email = isset($_POST['pi_email']) ? sanitize_email(wp_unslash($_POST['pi_email'])) : "";
         return $this->email;
     }
 
     function getPhone(){
-        $this->phone = isset($_POST['pi_phone']) ? sanitize_text_field($_POST['pi_phone']) : "";
+        $this->phone = isset($_POST['pi_phone']) ? sanitize_text_field(wp_unslash($_POST['pi_phone'])) : "";
         return $this->phone;
     }
 
     function getSubject(){
-        $this->subject = isset($_POST['pi_subject']) ? sanitize_text_field($_POST['pi_subject']) : "";
+        $this->subject = isset($_POST['pi_subject']) ? sanitize_text_field(wp_unslash($_POST['pi_subject'])) : "";
         return $this->subject;
     }
 
     function getMessage(){
-        $this->message = isset($_POST['pi_message']) ? sanitize_textarea_field($_POST['pi_message']) : "";
+        $this->message = isset($_POST['pi_message']) ? sanitize_textarea_field(wp_unslash($_POST['pi_message'])) : "";
         return $this->message;
     }
 

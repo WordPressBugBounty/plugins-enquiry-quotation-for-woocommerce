@@ -48,7 +48,8 @@ class class_eqw_enquiry_cart{
             $id = absint($_POST['id']);
             $quantity = (int)(isset($_POST['quantity']) ? absint(wp_unslash($_POST['quantity'])) : 1);
             $variation = absint($_POST['variation_id']);
-            $variation_detail = $this->sanitizeVariationDetail($_POST['variation_detail'] ?? []);
+            // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Sanitized by sanitizeVariationDetail() below.
+            $variation_detail = $this->sanitizeVariationDetail(wp_unslash($_POST['variation_detail'] ?? []));
             $products = $this->addProductToEnquirySession($id, $quantity, $variation, $variation_detail);
             wp_send_json($products);
         }
@@ -67,7 +68,12 @@ class class_eqw_enquiry_cart{
     }
 
     function pi_remove_product(){
-        $hash = sanitize_text_field($_POST['hash']);
+        
+        if(empty($_POST['hash']) || !is_string($_POST['hash'])){
+            wp_die();
+        }
+        
+        $hash = sanitize_text_field(wp_unslash($_POST['hash']));
         $products = $this->removeProductFromEnquirySession($hash);
         ob_start();
         pisol_table_row($products);
@@ -77,8 +83,7 @@ class class_eqw_enquiry_cart{
             'cart'=> $cart,
             'pisol_products'=> self::filter_message($products)
         );  
-        echo json_encode($data, JSON_UNESCAPED_SLASHES);
-        die;
+        wp_send_json($data,200, JSON_UNESCAPED_SLASHES);
     }
 
     static function filter_message($products){
@@ -115,8 +120,8 @@ class class_eqw_enquiry_cart{
     }
 
     function pi_update_products(){
-       
-        $validated_products = $this->validateProductUpdates($_POST['products'] ?? []);
+        // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Sanitized by validateProductUpdates() below.
+        $validated_products = $this->validateProductUpdates(wp_unslash($_POST['products'] ?? []));
         $products = $this->addProductsToEnquirySession($validated_products);
         ob_start();
         pisol_table_row($products);
@@ -126,8 +131,7 @@ class class_eqw_enquiry_cart{
             'cart'=> $cart,
             'pisol_products'=> self::filter_message($products)
         );  
-        echo json_encode($data, JSON_UNESCAPED_SLASHES);
-        die;
+        wp_send_json($data,200, JSON_UNESCAPED_SLASHES);
     }
 
     function validateProductUpdates($incoming_products){
@@ -268,11 +272,29 @@ class class_eqw_enquiry_cart{
             $products = self::removeTrashedProduct($products);
             if($products === null) return array();
         }
-        return $products;
+        return self::sanitizeProductsForOutput($products);
+    }
+
+    static function sanitizeProductsForOutput($products){
+        if(!is_array($products) || empty($products)) return array();
+
+        $clean = array();
+        foreach($products as $key => $product){
+            if(!is_array($product)) continue;
+
+            $clean[$key] = array(
+                'id'               => isset($product['id']) ? (int) $product['id'] : 0,
+                'variation'        => isset($product['variation']) ? (int) $product['variation'] : 0,
+                'variation_detail' => isset($product['variation_detail']) ? $product['variation_detail'] : 0,
+                'quantity'         => isset($product['quantity']) ? (int) $product['quantity'] : 0,
+                'message'          => isset($product['message']) ? sanitize_textarea_field( (string) $product['message'] ) : '',
+            );
+        }
+        return $clean;
     }
 
     static function removeTrashedProduct($products){
-        if($products === null) return array();
+        if($products === null || !is_array($products)) return array();
 
         foreach($products as $key => $product){
             $product_status = get_post_status( $product['id'] );

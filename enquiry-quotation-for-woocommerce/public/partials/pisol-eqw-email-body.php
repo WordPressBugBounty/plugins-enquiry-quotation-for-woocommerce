@@ -100,7 +100,7 @@ function pisol_email_form_detail($items){
     foreach($items as $item){
         if(isset($_POST[$item['name']]) && $_POST[$item['name']] != ""){
             if(isset($item['placeholder'])){
-                $val = str_replace("\\","",esc_html($_POST[$item['name']]));
+                $val = str_replace("\\","",esc_html(sanitize_text_field(wp_unslash($_POST[$item['name']]))));
                 $message .= '<tr><th  nowrap>'.esc_html($item['placeholder']) ."</th><td>".wp_kses_post( $val ).'</td></tr>';
             }
         }

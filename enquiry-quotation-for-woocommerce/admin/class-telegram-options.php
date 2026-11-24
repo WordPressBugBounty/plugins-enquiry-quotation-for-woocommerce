@@ -21,7 +21,7 @@ class Class_Pi_Eqw_Telegram_Options {
     private function __construct($plugin_name) {
         $this->plugin_name = $plugin_name;
         add_action('init', array($this, 'init'));
-        $this->active_tab = isset($_GET['tab']) ? sanitize_text_field($_GET['tab']) : 'default';
+        $this->active_tab = isset($_GET['tab']) ? sanitize_text_field(wp_unslash($_GET['tab'])) : 'default';
         if ($this->this_tab == $this->active_tab) {
             add_action($this->plugin_name . '_tab_content', array($this, 'tab_content'));
         }
@@ -69,7 +69,7 @@ class Class_Pi_Eqw_Telegram_Options {
 
     function tab() {
         ?>
-        <a class="hide-pro px-3 text-light d-flex align-items-center border-left border-right <?php echo ($this->active_tab == $this->this_tab ? 'bg-primary' : 'bg-secondary'); ?>" href="<?php echo esc_url( admin_url( 'admin.php?page=' . sanitize_text_field( $_GET['page'] ) . '&tab=' . $this->this_tab ) ); ?>">
+        <a class="hide-pro px-3 text-light d-flex align-items-center border-left border-right <?php echo ($this->active_tab == $this->this_tab ? 'bg-primary' : 'bg-secondary'); ?>" href="<?php echo esc_url( admin_url( 'admin.php?page=' . sanitize_text_field( wp_unslash($_GET['page'] ?? '') ) . '&tab=' . $this->this_tab ) ); ?>">
             <span class="dashicons dashicons-megaphone"></span> <?php echo esc_html($this->tab_name); ?>
         </a>
         <a class="px-3 text-light d-flex align-items-center border-left border-right bg-secondary" href="<?php echo esc_url( 'https://www.piwebsolution.com/user-documentation-product-enquiry-for-woocommerce/' ); ?>" target="_blank" rel="noopener noreferrer">

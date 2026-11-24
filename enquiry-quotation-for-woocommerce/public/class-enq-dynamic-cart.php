@@ -77,8 +77,7 @@ class pisol_enq_dynamic_cart{
         );
 
         $return = apply_filters('pisol_eqw_enquiry_cart_data', $return, $count, $products);
-        echo json_encode($return);
-        die;
+        wp_send_json($return);
     }
 
     static function add_details($products){

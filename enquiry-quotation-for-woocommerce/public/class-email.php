@@ -27,7 +27,7 @@ class class_pisol_eqw_email{
 
         $this->customer_email = sanitize_email(wp_unslash($_POST['pi_email'] ?? ''));
         $this->customer_subject = str_replace('{enquiry_no}',  $this->enq_id,__('Your enquiry is submitted, your enquiry no is {enquiry_no}', 'pisol-enquiry-quotation-woocommerce'));
-        $this->send_copy_to_customer = 1;
+        $this->send_copy_to_customer = (int)get_option('pi_eqw_email_to_customer',1);
 
         add_action('phpmailer_init',array($this,'attachInlineImage'));
 

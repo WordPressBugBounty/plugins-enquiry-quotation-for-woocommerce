@@ -111,7 +111,7 @@ class Class_Pi_Eqw_Advance{
     function register_settings(){   
 
         foreach($this->settings as $setting){
-            register_setting( $this->setting_key, $setting['field']);
+            pisol_class_form_eqw::register_setting( $this->setting_key, $setting);
         }
     
     }

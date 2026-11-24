@@ -597,7 +597,7 @@ class pisol_class_form_eqw{
     // Sanitize numeric input (supports both integer and float)
     static function sanitize_numeric_values($input) {
         if (is_numeric($input)) {
-            if (ctype_digit($input)) {
+            if (ctype_digit((string) $input)) {
                 $sanitized_input = intval($input);
             } else {
                 $sanitized_input = floatval($input);

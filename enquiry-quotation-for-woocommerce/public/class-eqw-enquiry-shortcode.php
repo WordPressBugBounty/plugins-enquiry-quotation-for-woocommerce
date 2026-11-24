@@ -34,8 +34,7 @@ class class_eqw_enquiry_shortcode{
             'cart'=> $cart,
             'pisol_products'=> class_eqw_enquiry_cart::filter_message($this->products)
         );  
-        echo json_encode($data, JSON_UNESCAPED_SLASHES);
-        die;  
+        wp_send_json($data,200, JSON_UNESCAPED_SLASHES);  
     }
     
     static function get_price($product) {
