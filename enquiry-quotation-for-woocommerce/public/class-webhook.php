@@ -37,7 +37,7 @@ class pisol_eqw_webhook{
             }
         }
 
-        $meta_data['pi_products_info'] = unserialize(get_post_meta($enq_id, 'pi_products_info', true));
+        $meta_data['pi_products_info'] = unserialize(get_post_meta($enq_id, 'pi_products_info', true), ['allowed_classes' => false]);
         
         if(!empty($meta_data)){
            

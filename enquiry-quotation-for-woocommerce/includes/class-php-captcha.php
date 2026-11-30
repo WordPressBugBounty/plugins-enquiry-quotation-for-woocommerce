@@ -395,6 +395,7 @@ class PISOL_ENQ_CaptchaGenerator{
            $code = WC()->session->get( 'captcha_code');
 
             if($userInput === $code){
+                WC()->session->__unset('captcha_code');
                 return true;
             }
         }else{
