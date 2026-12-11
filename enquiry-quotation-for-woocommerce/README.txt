@@ -3,7 +3,7 @@ Contributors: rajeshsingh520
 Tags: WooCommerce inquiry, WooCommerce enquiry, WooCommerce catalog, product enquiry for WooCommerce, product inquiry for WooCommerce, request a quote woocommerce
 Requires at least: 5.5
 Tested up to: 7.2
-Stable tag: 2.2.34.67
+Stable tag: 2.2.34.69
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -16,6 +16,9 @@ The **Product Enquiry or product catalog for WooCommerce plugin** adds an enquir
 Using this Product enquiry or product catalog for WooCommerce plugin, customers will be able to send aggregated enquiries for multiple products at the same time, as all the enquired products get added into the enquiry cart  
 
 [Try Pro version front and backend demo](https://websitemaintenanceservice.in/enquiry_demo/) | [Documentation](https://www.piwebsolution.com/user-documentation-product-enquiry-for-woocommerce/)
+
+https://www.youtube.com/watch?v=ugW0xABV82o&rel=0 
+
 
 == Product enquiry or product catalog for WooCommerce plugin features ==
 
@@ -245,6 +248,9 @@ Protect your enquiry form from spam by using CAPTCHA, which requires users to co
 Yes, in the pro version you can get the enquiry in Telegram as well. You will have to set your Telegram bot token and chat ID in the plugin settings page; once you do that all the enquiries will be sent to your Telegram account as well
 
 == Changelog ==
+
+= 2.2.34.69 =
+* Intro video added
 
 = 2.2.34.67 =
 * Tesed for WP 7.2
